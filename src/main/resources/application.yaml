@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: oauth2-github-demo
+  datasource:
+    url: jdbc:h2:mem:oauth2db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+
+    jpa:
+      hibernate:
+        ddl-auto: update
+      show-sql: true
+
+    h2:
+      console:
+        enabled: true
+        path: /h2-console
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23lioGwPWR3p3ryvSd
+            client-secret: 7c5f2aad71b255c1f45aa2a0a4a37e72dd229761
+            scope: read:user, user:email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            client-name: oauthSpring
+        provider:
+          github:
+            authorization-uri: https://github.com/login/oauth/authorize
+            token-uri: https://github.com/login/oauth/access_token
+            user-info-uri: https://api.github.com/user
+            user-name-attribute: id
+
+logging:
+  level:
+    com.example.oauth2: DEBUG
+    org.springframework.security: INFO
+    org.springframework.web: INFO
